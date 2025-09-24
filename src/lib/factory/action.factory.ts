@@ -1,6 +1,6 @@
 import { is_logic } from 'json-logic-js';
 import { Action } from '../action';
-import { ensure } from '../util/ensure';
+import { ensure } from '../util';
 import { ActionHandler } from './action-handler';
 
 export * from '../../domain/factory/dto.types';
@@ -24,6 +24,6 @@ export class ActionFactory {
       throw new Error(`Unknown action type: ${dto.type}`);
     }
 
-    return handler.handle(dto);
+    return handler.handle(dto, this);
   }
 }

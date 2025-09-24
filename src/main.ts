@@ -1,20 +1,32 @@
 import {
   SendEmailCommand,
-  SendEmailHandler,
+  SendEmailCommandHandler,
   SendSmsCommand,
-  SendSmsHandler,
+  SendSmsCommandHandler,
 } from './domain/command';
 import { DecisionTreeService } from './domain/service';
 import { complexExample } from './example/complex-example';
 import { CommandBus } from './lib/command-bus';
-import { ActionFactoryBuilder } from './lib/factory';
+import { ActionFactoryBuilder, ActionType } from './lib/factory';
+import { SendEmailActionHandler } from './domain/factory';
+import { SendSmsActionHandler } from './domain/factory';
+import { SequenceActionHandler } from './domain/factory';
+import { LoopActionHandler } from './domain/factory';
+import { ConditionActionHandler } from './domain/factory';
 
 async function main() {
   const commandBus = new CommandBus();
-  commandBus.register(SendEmailCommand, new SendEmailHandler());
-  commandBus.register(SendSmsCommand, new SendSmsHandler());
+  commandBus.register(SendEmailCommand, new SendEmailCommandHandler());
+  commandBus.register(SendSmsCommand, new SendSmsCommandHandler());
 
-  const actionFactory = new ActionFactoryBuilder().build();
+  const actionFactoryBuilder = new ActionFactoryBuilder<ActionType>();
+
+  actionFactoryBuilder.addHandler('SendEmail', new SendEmailActionHandler());
+  actionFactoryBuilder.addHandler('SendSms', new SendSmsActionHandler());
+  actionFactoryBuilder.addHandler('Sequence', new SequenceActionHandler());
+  actionFactoryBuilder.addHandler('Loop', new LoopActionHandler());
+  actionFactoryBuilder.addHandler('Condition', new ConditionActionHandler());
+  const actionFactory = actionFactoryBuilder.build();
 
   const decisionTreeService = new DecisionTreeService(commandBus, actionFactory);
 

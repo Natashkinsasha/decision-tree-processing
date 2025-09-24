@@ -1,13 +1,13 @@
 import { is_logic } from 'json-logic-js';
 import { Action, ConditionAction } from '../../../lib/action';
-import { ActionHandler } from '../../../lib/factory';
+import { ActionFactory, ActionHandler } from '../../../lib/factory';
 import { ensure } from '../../../lib/util';
 
 
 export class ConditionActionHandler implements ActionHandler {
-  constructor(private readonly createAction: (dto: unknown) => Action) {}
+  constructor() {}
 
-  handle(dto: unknown): Action {
+  handle(dto: unknown, factory: ActionFactory): Action {
     ensure(
       dto && typeof dto === 'object' && 'type' in dto && dto.type === 'Condition',
       `Expected Condition action`
@@ -18,8 +18,8 @@ export class ConditionActionHandler implements ActionHandler {
       `'Condition' requires 'logic', 'trueAction', and 'falseAction'`
     );
 
-    const trueAction = this.createAction(dto.trueAction);
-    const falseAction = this.createAction(dto.falseAction);
+    const trueAction = factory.createAction(dto.trueAction);
+    const falseAction = factory.createAction(dto.falseAction);
     const data = 'data' in dto ? dto.data : {};
     
     return new ConditionAction(dto.logic, data, trueAction, falseAction);

@@ -31,3 +31,7 @@ export type LoopDTO = {
 };
 
 export type ActionDTO = SendEmailDTO | SendSmsDTO | SequenceDTO | LoopDTO | ConditionDTO;
+
+export type ActionType = ActionDTO['type'];
+
+

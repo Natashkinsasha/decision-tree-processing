@@ -1,7 +1,7 @@
 import { CommandHandler } from '../../../lib/command-bus';
 import { SendEmailCommand } from './send-email.command';
 
-export class SendEmailHandler implements CommandHandler<SendEmailCommand> {
+export class SendEmailCommandHandler implements CommandHandler<SendEmailCommand> {
   public async handle(command: SendEmailCommand): Promise<void> {
     console.log(`Sending email from ${command.getSender()} to ${command.getReceiver()}`);
     return;

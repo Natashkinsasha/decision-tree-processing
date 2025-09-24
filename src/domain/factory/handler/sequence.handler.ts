@@ -1,11 +1,11 @@
 import { Action, SequenceAction } from '../../../lib/action';
-import { ActionHandler } from '../../../lib/factory';
+import { ActionFactory, ActionHandler } from '../../../lib/factory';
 import { ensure } from '../../../lib/util';
 
 export class SequenceActionHandler implements ActionHandler {
-  constructor(private readonly createAction: (dto: unknown) => Action) {}
+  constructor() {}
 
-  handle(dto: unknown): Action {
+  handle(dto: unknown, factory: ActionFactory): Action {
     ensure(
       dto && typeof dto === 'object' && 'type' in dto && dto.type === 'Sequence',
       `Expected Sequence action`
@@ -16,7 +16,7 @@ export class SequenceActionHandler implements ActionHandler {
       `'Sequence' requires 'actions' array`
     );
 
-    const children = dto.actions.map(this.createAction);
+    const children = dto.actions.map((action)=>(factory.createAction(action)));
     return new SequenceAction(children);
   }
 }
