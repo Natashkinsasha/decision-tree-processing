@@ -1,3 +1,6 @@
+import {AdditionalOperation, is_logic, RulesLogic} from "json-logic-js";
+import * as jsonLogic from 'json-logic-js';
+
 export interface Type<T = any> extends Function {
     new (...args: any[]): T;
 }
@@ -46,6 +49,29 @@ export class LoopAction implements Action {
     }
 }
 
+class ConditionAction implements Action {
+    constructor(
+        private readonly logic: RulesLogic<AdditionalOperation>,
+        private readonly data: unknown,
+        private readonly trueAction: Action,
+        private readonly falseAction: Action
+    ) {}
+
+    async execute(commandBus: CommandBus): Promise<void> {
+        try {
+            const result = jsonLogic.apply(this.logic, this.data);
+
+            if (result) {
+                await this.trueAction.execute(commandBus);
+            } else {
+                await this.falseAction.execute(commandBus);
+            }
+        } catch (error) {
+            throw new Error(`Failed to evaluate JSON Logic condition: ${error}`);
+        }
+    }
+}
+
 export class CommandAction implements Action {
     constructor(private readonly command: Command) {}
     async execute(commandBus: CommandBus): Promise<void> {
@@ -90,13 +116,19 @@ export class SendSmsHandler implements CommandHandler<SendSmsCommand>{
 const commandBus = new CommandBus();
 commandBus.register(SendEmailCommand, new SendEmailHandler());
 
-
+type ConditionDTO = {
+    type: 'Condition';
+    logic: RulesLogic<AdditionalOperation>,
+    data: unknown,
+    trueAction: ActionDTO;
+    falseAction: ActionDTO;
+};
 type SendEmailDTO = { type: 'SendEmail'; sender: string; receiver: string };
 type SendSmsDTO   = { type: 'SendSms';   phoneNumber: string };
 type SequenceDTO  = { type: 'Sequence';  actions: ActionDTO[] };
 type LoopDTO      = { type: 'Loop';      times: number; action: ActionDTO };
 
-type ActionDTO = SendEmailDTO | SendSmsDTO | SequenceDTO | LoopDTO;
+type ActionDTO = SendEmailDTO | SendSmsDTO | SequenceDTO | LoopDTO | ConditionDTO;
 
 function ensure<T extends object>(
     cond: unknown,
@@ -129,6 +161,13 @@ class ActionFactory {
                 const child = ActionFactory.createAction(dto.action);
                 return new LoopAction(dto.times, child);
             }
+            case 'Condition': {
+                ensure('logic' in dto && is_logic(dto.logic) && 'trueAction' in dto && 'falseAction' in dto, `'Condition' requires 'logic', 'trueAction', and 'falseAction'`);
+                const trueAction = ActionFactory.createAction(dto.trueAction);
+                const falseAction = ActionFactory.createAction(dto.falseAction);
+                const data = 'data' in dto ? dto.data : {};
+                return new ConditionAction(dto.logic, data, trueAction, falseAction);
+            }
             default: {
                 throw new Error(`Unknown action type: ${dto?.type}`);
             }
@@ -148,22 +187,64 @@ async function main(json: string) {
 }
 
 const json = JSON.stringify({
-    type: 'Sequence',
-    actions: [
-        { type: 'SendEmail', sender: 'noreply@example.com', receiver: 'user@example.com' },
-        {
-            type: 'Loop',
-            times: 3,
-            action: { type: 'SendSms', phoneNumber: '+1234567890' }
-        },
-        {
-            type: 'Sequence',
-            actions: [
-                { type: 'SendEmail', sender: 'ops@example.com', receiver: 'admin@example.com' },
-                { type: 'SendSms', phoneNumber: '+1987654321' }
-            ]
+    "type": "Condition",
+    "logic": {
+        ">=": [{"var": "user.balance"}, 100]
+    },
+    "data": {
+        "user": {
+            "balance": 150,
+            "tier": "premium"
         }
-    ]
+    },
+    "trueAction": {
+        "type": "Condition",
+        "logic": {
+            "===": [{"var": "user.tier"}, "premium"]
+        },
+        "data": {
+            "user": {
+                "balance": 150,
+                "tier": "premium"
+            }
+        },
+        "trueAction": {
+            "type": "Sequence",
+            "actions": [
+                {
+                    "type": "SendEmail",
+                    "sender": "vip@example.com",
+                    "receiver": "user@example.com"
+                },
+                {
+                    "type": "Loop",
+                    "times": 3,
+                    "action": {
+                        "type": "SendSms",
+                        "phoneNumber": "+1234567890"
+                    }
+                },
+                {
+                    "type": "SendEmail",
+                    "sender": "confirmation@example.com",
+                    "receiver": "user@example.com"
+                }
+            ]
+        },
+        "falseAction": {
+            "type": "Loop",
+            "times": 2,
+            "action": {
+                "type": "SendEmail",
+                "sender": "standard@example.com",
+                "receiver": "user@example.com"
+            }
+        }
+    },
+    "falseAction": {
+        "type": "SendSms",
+        "phoneNumber": "+1234567890"
+    }
 } satisfies ActionDTO);
 
 main(json).catch(err => {
