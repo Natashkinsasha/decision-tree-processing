@@ -1,4 +1,4 @@
-import { ActionDTO } from '../factory/dto.types';
+import { ActionDTO } from '../lib';
 
 export const complexExample: ActionDTO = {
   type: 'Condition',

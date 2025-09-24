@@ -1,7 +1,6 @@
-import { CommandBus } from './command-bus';
-import { SendEmailCommand, SendEmailHandler, SendSmsCommand, SendSmsHandler } from './commands';
-import { complexExample } from './examples/complex-example';
-import { DecisionTreeService } from './services';
+import { CommandBus } from './lib';
+import { SendEmailCommand, SendEmailHandler, SendSmsCommand, SendSmsHandler, DecisionTreeService } from './domain';
+import { complexExample } from './example/complex-example';
 
 async function main() {
   const commandBus = new CommandBus();

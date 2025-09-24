@@ -1,5 +1,4 @@
-import { CommandBus } from '../command-bus';
-import { ActionFactory } from '../factory/action.factory';
+import { CommandBus, ActionFactory } from '../../lib';
 
 export class DecisionTreeService {
   constructor(private readonly commandBus: CommandBus) {}

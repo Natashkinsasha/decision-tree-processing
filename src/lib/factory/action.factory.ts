@@ -1,15 +1,10 @@
 import { is_logic } from 'json-logic-js';
-import { Action } from '../actions';
-import { SequenceAction, LoopAction, ConditionAction, CommandAction } from '../actions';
-import { SendEmailCommand, SendSmsCommand } from '../commands';
+import { Action } from '../action';
+import { SequenceAction, LoopAction, ConditionAction, CommandAction } from '../action';
+import { SendEmailCommand, SendSmsCommand } from '../../domain';
+import { ensure } from '../util/ensure';
 
 export * from './dto.types';
-
-function ensure(cond: unknown, msg: string): asserts cond {
-  if (!cond) {
-    throw new Error(`Invalid action JSON: ${msg}`);
-  }
-}
 
 export class ActionFactory {
   static createAction(dto: unknown): Action {
