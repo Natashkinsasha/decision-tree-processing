@@ -6,8 +6,8 @@ import {
 } from './domain/command';
 import { DecisionTreeService } from './domain/service';
 import { complexExample } from './example/complex-example';
-import { CommandBus } from './lib/command-bus';
-import { ActionFactoryBuilder, ActionType } from './lib/factory';
+import { CommandBus } from './lib/command-bus/src';
+import { ActionFactoryBuilder, ActionType } from './lib/factory/src';
 import { SendEmailActionHandler } from './domain/factory';
 import { SendSmsActionHandler } from './domain/factory';
 import { SequenceActionHandler } from './domain/factory';

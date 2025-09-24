@@ -1,9 +1,9 @@
 import { is_logic } from 'json-logic-js';
-import { Action } from '../action';
-import { ensure } from '../util';
+import { Action } from '../../action/src';
+import { ensure } from '../../util/src';
 import { ActionHandler } from './action-handler';
 
-export * from '../../domain/factory/dto.types';
+export * from '../../../domain/factory/dto.types';
 
 export class ActionFactory {
   constructor(private readonly handlers: Map<string, ActionHandler>) {}

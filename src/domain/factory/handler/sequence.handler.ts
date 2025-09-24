@@ -1,6 +1,6 @@
-import { Action, SequenceAction } from '../../../lib/action';
-import { ActionFactory, ActionHandler } from '../../../lib/factory';
-import { ensure } from '../../../lib/util';
+import { Action, SequenceAction } from '../../../lib/action/src';
+import { ActionFactory, ActionHandler } from '../../../lib/factory/src';
+import { ensure } from '../../../lib/util/src';
 
 export class SequenceActionHandler implements ActionHandler {
   constructor() {}

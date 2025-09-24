@@ -1,6 +1,6 @@
-import { Action, CommandAction } from '../../../lib/action';
-import { ActionHandler } from '../../../lib/factory';
-import { ensure } from '../../../lib/util';
+import { Action, CommandAction } from '../../../lib/action/src';
+import { ActionHandler } from '../../../lib/factory/src';
+import { ensure } from '../../../lib/util/src';
 import { SendSmsCommand } from '../../command';
 
 export class SendSmsActionHandler implements ActionHandler {

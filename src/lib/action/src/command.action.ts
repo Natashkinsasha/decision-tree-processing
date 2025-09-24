@@ -1,5 +1,5 @@
 import { Action } from './action';
-import { Command } from '../command-bus';
+import { Command } from '../../command-bus/src';
 
 export class CommandAction implements Action {
   constructor(private readonly command: Command) {}

@@ -1,6 +1,6 @@
 import { ActionHandler } from './action-handler';
 import { ActionFactory } from './action.factory';
-import { ActionType } from '../../domain/factory/dto.types';
+import { ActionType } from '../../../domain/factory/dto.types';
 
 export class ActionFactoryBuilder<S extends string> {
   private handlers = new Map<S, ActionHandler>();

@@ -1,6 +1,6 @@
-import { Action, LoopAction } from '../../../lib/action';
-import { ActionFactory, ActionHandler } from '../../../lib/factory';
-import { ensure } from '../../../lib/util';
+import { Action, LoopAction } from '../../../lib/action/src';
+import { ActionFactory, ActionHandler } from '../../../lib/factory/src';
+import { ensure } from '../../../lib/util/src';
 
 
 export class LoopActionHandler implements ActionHandler {
