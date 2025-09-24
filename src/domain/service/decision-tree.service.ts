@@ -1,10 +1,11 @@
-import { CommandBus, ActionFactory } from '../../lib';
+import { CommandBus } from '../../lib/command-bus';
+import { ActionFactory } from '../../lib/factory';
 
 export class DecisionTreeService {
-  constructor(private readonly commandBus: CommandBus) {}
+  constructor(private readonly commandBus: CommandBus, private readonly actionFactory: ActionFactory) {}
 
-  async execute(actionConfig: any): Promise<void> {
-    const rootAction = ActionFactory.createAction(actionConfig);
+  async execute(dto: unknown): Promise<void> {
+    const rootAction = this.actionFactory.createAction(dto);
     await rootAction.execute(this.commandBus);
   }
 }
