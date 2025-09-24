@@ -1,8 +1,8 @@
 import { is_logic } from 'json-logic-js';
-import { Action } from '../../../lib';
-import { ConditionAction } from '../../../lib';
-import { ActionHandler } from '../../../lib/factory/action-handler';
-import { ensure } from '../../../lib';
+import { Action, ConditionAction } from '../../../lib/action';
+import { ActionHandler } from '../../../lib/factory';
+import { ensure } from '../../../lib/util';
+
 
 export class ConditionActionHandler implements ActionHandler {
   constructor(private readonly createAction: (dto: unknown) => Action) {}

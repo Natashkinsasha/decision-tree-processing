@@ -1,4 +1,5 @@
-import { Command } from '../../../lib';
+import { Command } from '../../../lib/command-bus';
+
 
 export class SendSmsCommand implements Command {
   constructor(private readonly phoneNumber: string) {}

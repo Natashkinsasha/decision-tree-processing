@@ -1,4 +1,4 @@
-import { CommandHandler } from '../../../lib';
+import { CommandHandler } from '../../../lib/command-bus';
 import { SendEmailCommand } from './send-email.command';
 
 export class SendEmailHandler implements CommandHandler<SendEmailCommand> {
