@@ -1,0 +1,9 @@
+import { CommandHandler } from '../../types';
+import { SendSmsCommand } from './send-sms.command';
+
+export class SendSmsHandler implements CommandHandler<SendSmsCommand> {
+  public async handle(command: SendSmsCommand): Promise<void> {
+    console.log(`Sending sms from ${command.getPhoneNumber()}`);
+    return;
+  }
+}
