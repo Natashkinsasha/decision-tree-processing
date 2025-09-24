@@ -1,6 +1,6 @@
 import { AdditionalOperation, RulesLogic } from 'json-logic-js';
 import * as jsonLogic from 'json-logic-js';
-import { Action } from '../types';
+import { Action } from './action';
 
 export class ConditionAction implements Action {
   constructor(

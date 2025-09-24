@@ -1,4 +1,4 @@
-import { Command } from '../../types';
+import { Command } from '../../command-bus';
 
 export class SendEmailCommand implements Command {
   constructor(

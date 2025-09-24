@@ -1,19 +1,16 @@
-import { ActionDTO } from '../types/dto';
+import { ActionDTO } from '../factory/dto.types';
 
-// Simple email notification example
 export const simpleEmailExample: ActionDTO = {
   type: 'SendEmail',
   sender: 'noreply@example.com',
   receiver: 'user@example.com',
 };
 
-// Simple SMS notification example
 export const simpleSmsExample: ActionDTO = {
   type: 'SendSms',
   phoneNumber: '+1234567890',
 };
 
-// Loop example - send 5 reminder emails
 export const reminderLoopExample: ActionDTO = {
   type: 'Loop',
   times: 5,
@@ -24,7 +21,6 @@ export const reminderLoopExample: ActionDTO = {
   },
 };
 
-// Sequence example - welcome flow
 export const welcomeSequenceExample: ActionDTO = {
   type: 'Sequence',
   actions: [
@@ -45,7 +41,6 @@ export const welcomeSequenceExample: ActionDTO = {
   ],
 };
 
-// Simple condition example - age check
 export const ageCheckExample: ActionDTO = {
   type: 'Condition',
   logic: {

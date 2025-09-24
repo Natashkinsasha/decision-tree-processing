@@ -1,7 +1,9 @@
 import { is_logic } from 'json-logic-js';
-import { Action } from '../types';
+import { Action } from '../actions';
 import { SequenceAction, LoopAction, ConditionAction, CommandAction } from '../actions';
 import { SendEmailCommand, SendSmsCommand } from '../commands';
+
+export * from './dto.types';
 
 function ensure(cond: unknown, msg: string): asserts cond {
   if (!cond) {

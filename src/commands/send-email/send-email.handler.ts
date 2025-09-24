@@ -1,4 +1,4 @@
-import { CommandHandler } from '../../types';
+import { CommandHandler } from '../../command-bus';
 import { SendEmailCommand } from './send-email.command';
 
 export class SendEmailHandler implements CommandHandler<SendEmailCommand> {

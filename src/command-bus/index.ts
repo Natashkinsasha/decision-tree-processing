@@ -1,4 +1,10 @@
-import { Type, Command, CommandHandler } from '../types';
+import { Type } from './type';
+import { Command } from './command';
+import { CommandHandler } from './command-handler';
+
+export * from './type';
+export * from './command';
+export * from './command-handler';
 
 export class CommandBus {
   private readonly handlers = new Map<Function, CommandHandler<Command>>();

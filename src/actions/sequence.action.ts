@@ -1,4 +1,4 @@
-import { Action } from '../types';
+import { Action } from './action';
 
 export class SequenceAction implements Action {
   constructor(private readonly actions: Action[]) {}

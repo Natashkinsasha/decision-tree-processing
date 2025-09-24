@@ -1,4 +1,5 @@
-import { Action, Command } from '../types';
+import { Action } from './action';
+import { Command } from '../command-bus';
 
 export class CommandAction implements Action {
   constructor(private readonly command: Command) {}
